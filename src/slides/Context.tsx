@@ -165,7 +165,16 @@ export function IdeaChapter() {
   return (
     <Chapter
       title="The idea" description="A what-if calculator for departure routes."
-      image="runway" alt="Illustrative civil aviation runway and a taxiing airliner" theme="runway"
+      image="jeddah-airport-apron"
+      alt="A Saudia Boeing 777 being prepared for departure on the apron at King Abdulaziz International Airport, Jeddah"
+      theme="runway"
+      credit={
+        <>
+          Photo by <a href="https://commons.wikimedia.org/wiki/File:9H-AZE_B777-31HER_SVA_(AAE)_OEJD.jpg" target="_blank" rel="noreferrer">Naufal Praw</a>
+          {' · '}
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
+        </>
+      }
     />
   )
 }

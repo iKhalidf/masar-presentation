@@ -36,6 +36,8 @@ Slides 7, 9 and 10 play their diagrams once on entry. Add an `at` query paramete
 - The presentation follows `Masar-SANS-Project.pptx`, including the slide 9–10 speaker notes. The supplied Airbus reference guided the palette and layout.
 - Slide 3 preserves the source deck's 310,000+ description of total flights at Jeddah in 2025. GASTAT reported 314,400 arrivals and departures. [GASTAT Air Transport Statistics 2025](https://www.stats.gov.sa/en/w/news/191)
 - Slide 3 shows report excerpts for airspace operational efficiency (p. 83), the flight emissions reduction target (p. 71), and noise impact assessment (p. 84). [SANS Sustainability Report 2025](https://api.sans.com.sa/ccms/media/reports/esg/sans_esg_2025_en.pdf)
+- The slide 5 photograph shows a Saudia Boeing 777 being prepared for departure at King Abdulaziz International Airport. The browser crops the photograph to fit the slide. [Photo by Naufal Praw](https://commons.wikimedia.org/wiki/File:9H-AZE_B777-31HER_SVA_%28AAE%29_OEJD.jpg) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+
 - Slide 13 restores the original Copilot interface slide with a browser capture of the prototype. [Live Copilot](https://m40aha.github.io/oejn-noise-population/map2-copilot/)
 
 - The Map 2 screenshot on slide 9 and the illustrations on slides 8 and 17 come from the source PPTX. The new vector illustrations depict schematic relationships. The aircraft images are illustrative.
@@ -54,10 +56,6 @@ The built-in ImageGen tool produced the illustrations below. Project copies are 
 ### Slide 2 · departure-city.webp
 
 > Create a photorealistic horizontal 3:2 editorial aviation photograph for a Saudi aviation sustainability presentation chapter named The problem. High oblique aerial perspective above a Red Sea coastal city inspired by northern Jeddah, beside low-lying cream urban blocks and a calm hazy blue sea. A small but clearly recognizable unbranded twin-engine white airliner seen from behind and slightly above climbing across the shoreline, in the upper-middle of image. City fabric and shoreline should dominate, clear aerial depth, cool desaturated marine blue with warm sandy stone, clean late-afternoon light. Compose to crop as a vertically taller photo field on the right half of a 16:9 presentation. Keep the main subject safely around center. Precise yet natural corporate aerospace photography, no text, no branding or map graphics. Illustrative setting.
-
-### Slide 5 · runway.webp
-
-> Photorealistic landscape 3:2 editorial aviation photograph from an elevated angle of airport departures infrastructure at civil commercial airport in coastal Saudi Arabia, for a premium aerospace brochure. Long runway extending in strong diagonals toward the upper right, broad pale blue sky and atmospheric haze, concrete apron and taxiway markings, one distant generic white commercial jet seen from behind at center-right, with navy tail. Cool marine tones, a restrained hint of sandy tarmac, bright clear morning. Strong graphic runway geometry but physically realistic airport, calm composition and crisp lines. Compose to crop as the right 60 percent of a widescreen slide. Minimal, rich but not saturated. No text except natural unidentifiable ground markings, no brands, no invented UI.
 
 ### Slide 7 · workflow-aircraft.webp
 

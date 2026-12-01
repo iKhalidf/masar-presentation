@@ -59,13 +59,14 @@ export function StatStrip({ stats }: { stats: readonly { value: ReactNode; label
 }
 
 export function Chapter({
-  title, description, image, alt, theme,
+  title, description, image, alt, theme, credit,
 }: {
   title: string
   description: string
   image: string
   alt: string
   theme: 'city' | 'runway' | 'control'
+  credit?: ReactNode
 }) {
   const reducedMotion = useReducedMotion()
 
@@ -74,6 +75,7 @@ export function Chapter({
       <div className="chapter-copy">
         <SlideHeading>{title}</SlideHeading>
         <Reveal delay={0.17}><p>{description}</p></Reveal>
+        {credit && <div className="chapter-credit">{credit}</div>}
       </div>
       <div className="chapter-image">
         <motion.img
