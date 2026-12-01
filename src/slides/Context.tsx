@@ -1,4 +1,5 @@
-import { AviationIcon, Chapter, RouteIllustration, imagePath } from '../components/Brochure'
+import { AviationIcon, Chapter, imagePath } from '../components/Brochure'
+import { CalculatorModels } from '../components/CalculatorModels'
 import { Reveal, SlideHeading } from '../components/Slide'
 import { departures, references, routeCount } from '../deckData'
 import { formatNumber } from '../content'
@@ -177,31 +178,36 @@ const inputs = [
   ['plane', 'Aircraft type'],
   ['calendar', 'Departures per day'],
 ] as const
-const outputs = [
-  ['fuel', 'Fuel and CO₂ to 10,000 ft'],
-  ['noise', 'Noise footprint on the Jeddah map'],
-  ['grid', 'Residents and nearest neighbourhoods'],
-  ['report', 'Daily and annual totals'],
-] as const
-
 export function CalculatorIdea() {
   return (
     <div className="brochure spread calculator-idea">
       <SlideHeading>A what-if calculator for departure routes</SlideHeading>
-      <div className="calculator-body">
-        <Reveal className="calculator-list" delay={0.14}>
+      <Reveal className="calculator-body" delay={0.14}>
+        <figure className="calculator-figure">
+          <CalculatorModels icons={inputs.map(([icon]) => icon)} />
+          <figcaption className="visual-caption">Illustrative workflow and noise footprint</figcaption>
+        </figure>
+
+        <section className="calculator-inputs">
           <h2>You choose</h2>
-          <ul>{inputs.map(([icon, text]) => <li key={icon}><AviationIcon name={icon} />{text}</li>)}</ul>
-        </Reveal>
-        <Reveal className="calculator-figure" delay={0.22}>
-          <RouteIllustration variant="calc" />
-          <p className="visual-caption">Departure and noise footprint schematic</p>
-        </Reveal>
-        <Reveal className="calculator-list" delay={0.31}>
+          <ul>{inputs.map(([icon, text]) => <li key={icon}>{text}</li>)}</ul>
+        </section>
+
+        <section className="calculator-engine">
+          <h2>MASAR</h2>
+          <p>What-if engine</p>
+        </section>
+
+        <section className="calculator-outputs">
           <h2>You get</h2>
-          <ul>{outputs.map(([icon, text]) => <li key={icon}><AviationIcon name={icon} />{text}</li>)}</ul>
-        </Reveal>
-      </div>
+          <ul>
+            <li>Fuel and CO₂ to 10,000&nbsp;ft</li>
+            <li>Daily and annual totals</li>
+            <li>Noise footprint on the Jeddah map</li>
+            <li>Residents and nearest neighbourhoods</li>
+          </ul>
+        </section>
+      </Reveal>
     </div>
   )
 }

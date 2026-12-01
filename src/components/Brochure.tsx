@@ -22,9 +22,9 @@ const iconPaths = {
 
 export type AviationIconName = keyof typeof iconPaths
 
-export function AviationIcon({ name, className }: { name: AviationIconName; className?: string }) {
+export function AviationIcon({ name, className, size }: { name: AviationIconName; className?: string; size?: number }) {
   return (
-    <svg className={className ?? 'aviation-icon'} viewBox="0 0 56 56" fill="none" aria-hidden="true">
+    <svg className={className ?? 'aviation-icon'} width={size} height={size} viewBox="0 0 56 56" fill="none" aria-hidden="true">
       <path d={iconPaths[name]} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
@@ -84,52 +84,5 @@ export function Chapter({
         />
       </div>
     </div>
-  )
-}
-
-export function RouteIllustration({ variant }: { variant: 'city' | 'calc' }) {
-  const reducedMotion = useReducedMotion()
-  const geometry = variant === 'city'
-    ? {
-        start: [45, 235],
-        segments: [
-          [[81, 235], [114, 230], [143, 226]],
-          [[200, 219], [249, 201], [289, 156]],
-          [[329, 113], [379, 118], [415, 104]],
-          [[452, 91], [473, 79], [503, 63]],
-        ],
-      }
-    : {
-        start: [65, 271],
-        segments: [
-          [[108, 270], [127, 258], [142, 249]],
-          [[181, 229], [213, 186], [242, 161]],
-          [[282, 129], [343, 159], [379, 130]],
-          [[416, 98], [443, 60], [467, 33]],
-        ],
-      }
-  const route = 'M' + geometry.start.join(' ') + geometry.segments.map((points) => 'C' + points.flat().join(' ')).join('')
-  const nodes = geometry.segments.slice(0, -1).map((segment) => segment[2])
-  return (
-    <svg className="illustrated-route" viewBox="0 0 560 335" fill="none" role="img" aria-label="Schematic of an aircraft climbing over a built-up area">
-      <path d="M22 292h512M50 291v-17h43v17m23 0v-13h29v13m26 0v-23h40v23m29 0v-40h52v40m15 0v-25h31v25m22 0v-54h30v54m28 0v-32h34v32m19 0v-21h31v21" className="route-ground" />
-      <path d="M22 248h512M22 194h512M22 140h512M22 86h512" className="route-guide" />
-      {variant === 'calc' && (
-        <g className="route-contours">
-          <path d="M163 249c42-74 172-112 260-74 58 25 9 62-59 72-76 10-151 69-201 2Z"/>
-          <path d="M206 238c32-52 130-83 186-56 42 20 3 43-42 51-55 10-113 46-144 5Z"/>
-          <path d="M249 226c21-30 77-46 111-34 29 10-2 25-32 30-34 6-60 22-79 4Z"/>
-        </g>
-      )}
-      <motion.path
-        d={route} className="route-primary"
-        initial={reducedMotion ? false : { pathLength: 0 }} animate={{ pathLength: 1 }}
-        transition={{ duration: 1.15, delay: 0.2, ease: slideEase }}
-      />
-      {nodes.map(([x,y]) => <circle cx={x} cy={y} r="5" className="route-waypoint" key={x} />)}
-      <g transform={variant === 'city' ? 'translate(498 59) rotate(53)' : 'translate(463 41) rotate(41)'}>
-        <path className="route-plane" d="M-3-3v-17c0-4 6-4 6 0v17l17 10v4L3 6v11l5 4v4l-8-3-8 3v-4l5-4V6l-17 5V7z" />
-      </g>
-    </svg>
   )
 }
