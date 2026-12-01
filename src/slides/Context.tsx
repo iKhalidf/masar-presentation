@@ -120,7 +120,101 @@ export function Glossary() {
     </div>
   )
 }
+export function SFACContext() {
+  const sfacDirections = [
+    {
+      icon: 'route',
+      title: 'Airspace Efficiency',
+      copy: 'Improving the efficiency of airspace organization and operations.',
+    },
+    {
+      icon: 'carbon',
+      title: 'Environmental Performance',
+      copy: 'Supporting more environmentally efficient aviation operations.',
+    },
+    {
+      icon: 'grid',
+      title: 'Airspace Optimization',
+      copy: 'Optimizing airspace structures to accommodate future traffic demands.',
+    },
+  ] as const
 
+  return (
+    <div className="brochure spread problem-spread">
+      <SlideHeading>MASAR and Saudi Future Airspace Concept (SFAC)</SlideHeading>
+
+      <div
+        style={{
+          maxWidth: '900px',
+          marginBottom: '38px',
+        }}
+      >
+        <Reveal delay={0.12}>
+          <h2>Saudi Future Airspace Concept</h2>
+          <p className="body-copy">
+            SFAC aims to modernize Saudi airspace to accommodate future air
+            traffic demands while enhancing efficiency, capacity, flexibility,
+            safety, and environmental performance.
+          </p>
+        </Reveal>
+      </div>
+
+      <Reveal delay={0.22}>
+        <h2 style={{ marginBottom: '22px' }}>Relevant SFAC Directions</h2>
+
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+            gap: '24px',
+            padding: '26px 0',
+            borderTop: '1px solid rgba(100,120,140,0.25)',
+            borderBottom: '1px solid rgba(100,120,140,0.25)',
+          }}
+        >
+          {sfacDirections.map((item) => (
+            <div
+              key={item.title}
+              style={{
+                display: 'flex',
+                alignItems: 'flex-start',
+                gap: '16px',
+              }}
+            >
+              <AviationIcon name={item.icon} />
+              <section>
+                <h2>{item.title}</h2>
+                <p className="body-copy">{item.copy}</p>
+              </section>
+            </div>
+          ))}
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.32}>
+        <div
+          style={{
+            marginTop: '30px',
+            padding: '24px 28px',
+            borderRadius: '12px',
+            background: '#142d49',
+            color: '#ffffff',
+          }}
+        >
+          <h2 style={{ color: '#ffffff', marginBottom: '12px' }}>
+            How MASAR Relates
+          </h2>
+          <p style={{ color: '#e1eaf2', lineHeight: 1.7 }}>
+            MASAR compares SID departure alternatives at Jeddah Airport in terms
+            of fuel consumption, CO₂ emissions, and noise metrics. This analysis
+            relates to SFAC's broader directions toward airspace efficiency and
+            environmental performance.
+          </p>
+        </div>
+      </Reveal>
+    </div>
+  )
+}
 export function IdeaChapter() {
   return (
     <Chapter
