@@ -412,6 +412,53 @@
   fill: var(--color-navy);
 }
 
+.sfac-spread .slide-title {
+  font-size: 70px;
+}
+
+.sfac-intro {
+  max-width: 1260px;
+  margin-top: 71px;
+}
+
+.sfac-intro .body-copy {
+  margin-top: 16px;
+  font-size: 32px;
+}
+
+.sfac-directions {
+  margin-top: 75px;
+}
+
+.sfac-directions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 27px;
+  border-block: 1px solid var(--line);
+}
+
+.sfac-directions-grid section {
+  padding: 35px 36px 39px;
+}
+
+.sfac-directions-grid section:first-child {
+  padding-left: 0;
+}
+
+.sfac-directions-grid section + section {
+  border-left: 1px solid var(--line);
+}
+
+.sfac-directions-grid h3 {
+  margin-top: 23px;
+  color: var(--color-navy);
+  font-size: 36px;
+}
+
+.sfac-directions-grid .body-copy {
+  margin-top: 12px;
+}
+
 .glossary {
   grid-template-columns: 805px 1fr;
 }
