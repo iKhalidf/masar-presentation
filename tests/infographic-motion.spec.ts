@@ -21,7 +21,7 @@ test('workflow timeline moves the aircraft, then reveals fuel, contours and popu
   const noise = page.locator('[data-effect="noise"]')
   const residents = page.locator('[data-effect="residents"]')
 
-  await seek(page, 7, 650)
+  await seek(page, 9, 650)
   const earlyAircraft = await aircraft.boundingBox()
   expect(earlyAircraft).not.toBeNull()
   expect(await drawnFraction(climb)).toBeCloseTo((650 - 480) / (1880 - 480), 3)
@@ -29,7 +29,7 @@ test('workflow timeline moves the aircraft, then reveals fuel, contours and popu
   expect(await opacity(noise)).toBe(0)
   expect(await opacity(residents)).toBe(0)
 
-  await seek(page, 7, 2060)
+  await seek(page, 9, 2060)
   const aircraftAfterClimb = await aircraft.boundingBox()
   expect(aircraftAfterClimb!.x).toBeGreaterThan(earlyAircraft!.x + 400)
   expect(aircraftAfterClimb!.y).toBeLessThan(earlyAircraft!.y - 230)
@@ -38,11 +38,11 @@ test('workflow timeline moves the aircraft, then reveals fuel, contours and popu
   expect(await opacity(noise)).toBe(0)
   expect(await opacity(residents)).toBe(0)
 
-  await seek(page, 7, 2620)
+  await seek(page, 9, 2620)
   expect(await opacity(noise)).toBeGreaterThan(0.5)
   expect(await opacity(residents)).toBe(0)
 
-  await seek(page, 7, 3300)
+  await seek(page, 9, 3300)
   expect(await opacity(noise)).toBe(1)
   expect(await opacity(residents)).toBe(1)
 })
@@ -54,20 +54,20 @@ test('Map 2 stays in place while the source callouts appear in order', async ({ 
   const neighbourhood = page.locator('[data-cue="south-abhur"]')
   const exposure = page.locator('[data-cue="exposure"]')
 
-  await seek(page, 9, 480)
+  await seek(page, 11, 480)
   const originalBounds = await map.boundingBox()
   expect(originalBounds).not.toBeNull()
   expect(await opacity(route)).toBe(1)
   expect(await opacity(climb)).toBe(0)
   expect(await opacity(neighbourhood)).toBe(0)
 
-  await seek(page, 9, 1450)
+  await seek(page, 11, 1450)
   expect(await map.boundingBox()).toEqual(originalBounds)
   expect(await opacity(climb)).toBe(1)
   expect(await opacity(neighbourhood)).toBe(1)
   expect(await opacity(exposure)).toBe(0)
 
-  await seek(page, 9, 2040)
+  await seek(page, 11, 2040)
   expect(await opacity(exposure)).toBe(1)
   expect(await map.boundingBox()).toEqual(originalBounds)
   await page.setViewportSize({ width: 1280, height: 720 })
@@ -79,18 +79,18 @@ test('comparison bars retain their numeric proportions and the common route draw
   const branches = page.locator('[data-line="route-branch"]')
   const cap = page.locator('[data-line="altitude-limited-climb"]')
 
-  await seek(page, 10, 1120)
+  await seek(page, 12, 1120)
   expect(await drawnFraction(common)).toBeGreaterThan(0.5)
   expect(await drawnFraction(common)).toBeLessThan(1)
   expect(await drawnFraction(branches.first())).toBe(0)
   expect(await drawnFraction(cap)).toBe(0)
 
-  await seek(page, 10, 1520)
+  await seek(page, 12, 1520)
   expect(await drawnFraction(common)).toBe(1)
   expect(await drawnFraction(branches.first())).toBeGreaterThan(0)
   expect(await drawnFraction(branches.last())).toBe(0)
 
-  await seek(page, 10, 2860)
+  await seek(page, 12, 2860)
   await expect(branches).toHaveCount(8)
   for (const branch of await branches.all()) expect(await drawnFraction(branch)).toBe(1)
   expect(await drawnFraction(cap)).toBe(1)
@@ -106,7 +106,7 @@ test('comparison bars retain their numeric proportions and the common route draw
 })
 
 test('the live workflow plays once on entry and settles on the full diagram', async ({ page }) => {
-  await page.goto('/#slide-7')
+  await page.goto('/#slide-9')
   const residents = page.locator('[data-effect="residents"]')
   await expect(residents).toHaveCSS('opacity', '0')
   await expect(residents).toHaveCSS('opacity', '1', { timeout: 6000 })

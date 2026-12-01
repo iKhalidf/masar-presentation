@@ -31,7 +31,7 @@ export const stages = [
   },
 ] as const
 
-// Fuel and exposure figures come from slides 9–10 and their speaker notes.
+// Fuel and exposure figures come from slides 9–10 of the original PowerPoint and their speaker notes.
 export const findings = {
   altitudeFt: 10_000,
   noiseThresholdDb: 65,

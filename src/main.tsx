@@ -11,9 +11,17 @@ import './infographics.css'
 import './copilot.css'
 import { slides } from './deck'
 
+function slideHash(index: number) {
+  return `#slide-${index + 1}`
+}
+
 function slideFromUrl() {
-  const index = slides.findIndex(({ number }) => window.location.hash === `#slide-${number}`)
-  return index < 0 ? 0 : index
+  const { hash } = window.location
+  const index = slides.findIndex((_, index) => hash === slideHash(index))
+  if (index >= 0) return index
+
+  const legacyIndex = slides.findIndex(({ legacyHash }) => hash === legacyHash)
+  return legacyIndex < 0 ? 0 : legacyIndex
 }
 
 function fitSlide() {
@@ -26,13 +34,13 @@ function Presentation() {
   const [fullscreen, setFullscreen] = useState(Boolean(document.fullscreenElement))
   const [fullscreenError, setFullscreenError] = useState(false)
   const reducedMotion = useReducedMotion()
-  const { number, name, Component } = slides[index]
+  const { name, Component } = slides[index]
+  const number = index + 1
   const fullscreenAvailable = document.fullscreenEnabled
 
   function navigate(nextIndex: number) {
-    const nextSlide = slides[nextIndex]
-    if (!nextSlide || nextIndex === index) return
-    window.history.pushState(null, '', `#slide-${nextSlide.number}`)
+    if (!slides[nextIndex] || nextIndex === index) return
+    window.history.pushState(null, '', slideHash(nextIndex))
     setIndex(nextIndex)
   }
 
@@ -52,12 +60,19 @@ function Presentation() {
 
   useEffect(() => {
     const resize = () => setScale(fitSlide())
-    const syncSlide = () => setIndex(slideFromUrl())
+    const syncSlide = () => {
+      const nextIndex = slideFromUrl()
+      if (window.location.hash === slides[nextIndex].legacyHash) {
+        window.history.replaceState(window.history.state, '', slideHash(nextIndex))
+      }
+      setIndex(nextIndex)
+    }
     const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement))
     window.addEventListener('resize', resize)
     window.addEventListener('popstate', syncSlide)
     window.addEventListener('hashchange', syncSlide)
     document.addEventListener('fullscreenchange', syncFullscreen)
+    syncSlide()
     return () => {
       window.removeEventListener('resize', resize)
       window.removeEventListener('popstate', syncSlide)
@@ -108,7 +123,7 @@ function Presentation() {
 
   return (
     <main className="presentation-shell fixed inset-0 isolate grid place-items-center overflow-hidden">
-      <p className="sr-only" aria-live="polite">Slide {number}. {name}. {index + 1} of {slides.length}.</p>
+      <p className="sr-only" aria-live="polite">Slide {number} of {slides.length}. {name}.</p>
       <div className="slide-frame" style={{ width: 1920 * scale, height: 1080 * scale }}>
         <div className="design-canvas" style={{ transform: `scale(${scale})` }}>
           <AnimatePresence mode="wait">

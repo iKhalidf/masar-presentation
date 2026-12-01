@@ -22,7 +22,7 @@ export function Links() {
           </section>
         </Reveal>
         <p className="visual-caption links-photo-credit">
-          Slide 5 photo by <a href="https://commons.wikimedia.org/wiki/File:9H-AZE_B777-31HER_SVA_(AAE)_OEJD.jpg" target="_blank" rel="noreferrer">Naufal Praw</a>
+          Slide 7 photo by <a href="https://commons.wikimedia.org/wiki/File:9H-AZE_B777-31HER_SVA_(AAE)_OEJD.jpg" target="_blank" rel="noreferrer">Naufal Praw</a>
           {' · '}
           <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>
           {' · cropped'}
