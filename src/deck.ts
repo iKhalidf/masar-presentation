@@ -22,5 +22,5 @@ export const slides = [
   { number: 10, name: 'What the calculator taught us', Component: Findings },
   { number: 13, name: 'Masar Copilot', Component: Copilot },
   { number: 17, name: 'Explore the project', Component: Links },
-  { number: 18, name: 'SANS Commitment to Sustainability', Component: Commitment },
+  { number: 18, name: 'Thank you', Component: Commitment },
 ]

@@ -133,6 +133,18 @@
   background: #fff;
 }
 
+.club-logo {
+  display: block;
+  width: 306px;
+  height: auto;
+}
+
+.cover-club {
+  position: absolute;
+  top: 92px;
+  left: 87px;
+}
+
 .cover-copy {
   align-self: center;
   padding: 0 32px 24px 87px;

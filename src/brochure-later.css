@@ -37,22 +37,62 @@
   padding-left: 68px;
 }
 
-.commitment-spread {
-  grid-template-columns: 1020px 1fr;
+.brochure.commitment-spread {
+  background: var(--color-navy);
+  color: #f4f5f6;
 }
 
-.commitment-brand {
-  display: grid;
-  place-items: center;
+.commitment-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-.commitment-brand img {
-  display: block;
-  width: 780px;
-  height: auto;
+.commitment-spread::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #081b35a3 0%, #081b3533 56%, transparent 80%);
+  content: "";
+  pointer-events: none;
 }
 
-.commitment-visual {
-  overflow: hidden;
-  background: #b3c5cb;
+.commitment-club,
+.commitment-copy {
+  position: absolute;
+  z-index: 1;
+  left: var(--slide-inset);
+}
+
+.commitment-club {
+  top: 91px;
+}
+
+.commitment-copy {
+  top: 390px;
+}
+
+.commitment-spread .slide-title {
+  color: inherit;
+  font-size: 151px;
+  font-weight: 740;
+}
+
+.commitment-copy .source-link {
+  display: inline-block;
+  margin-top: 30px;
+  color: #edf5f9;
+  font-size: 26px;
+  font-weight: 500;
+  text-decoration-color: #edf5f98c;
+}
+
+.commitment-copy .source-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.commitment-copy .source-link span {
+  margin-left: 7px;
+  font-size: 0.82em;
 }

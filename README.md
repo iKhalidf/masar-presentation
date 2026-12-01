@@ -38,14 +38,14 @@ Slides 7, 9 and 10 play their diagrams once on entry. Add an `at` query paramete
 - Slide 3 shows report excerpts for airspace operational efficiency (p. 83), the flight emissions reduction target (p. 71), and noise impact assessment (p. 84). [SANS Sustainability Report 2025](https://api.sans.com.sa/ccms/media/reports/esg/sans_esg_2025_en.pdf)
 - Slide 13 restores the original Copilot interface slide with a browser capture of the prototype. [Live Copilot](https://m40aha.github.io/oejn-noise-population/map2-copilot/)
 
-- The Map 2 screenshot on slide 9 and the illustrations on slides 8, 17, and 18 come from the source PPTX. The new vector illustrations depict schematic relationships. The aircraft images are illustrative.
+- The Map 2 screenshot on slide 9 and the illustrations on slides 8 and 17 come from the source PPTX. The new vector illustrations depict schematic relationships. The aircraft images are illustrative.
 
 - The slide 10 SVG profiles are schematic. Their length markers and relative lengths follow the published dimensions. [Airbus A320ceo](https://www.aircraft.airbus.com/en/aircraft/a320-family/a320ceo) · [Boeing 777 specifications](https://www.boeing.com/commercial/777)
 
 
 ## ImageGen assets and prompts
 
-The built-in ImageGen tool produced the illustrations below. Project copies are in `public/images/`.
+The built-in ImageGen tool produced the illustrations below. Project copies are in `public/images/`. The Artificial Intelligence Club logos on slides 1 and 18 use the supplied gradient and off-white artwork.
 
 ### Cover · masar-aircraft.webp
 
@@ -62,3 +62,7 @@ The built-in ImageGen tool produced the illustrations below. Project copies are 
 ### Slide 7 · workflow-aircraft.webp
 
 > Transparent-background photoreal aerospace editorial cutout of one unbranded Airbus A320-class narrow-body passenger jet in a shallow climb, nose pointing RIGHT and about 8 degrees upward, seen from slightly above and to the left as if by a chase airplane. The entire aircraft fits horizontally inside the canvas with 8% clear space on each side, in a landscape composition. Show a recognizable narrowbody fuselage, credible wing planform and exactly two underwing engines. Landing gear retracted. White livery, deep marine navy vertical tail with a single controlled turquoise accent, no lettering or branding. Soft upper-left studio daylight, light grey shadows on the underside only, clear but natural details. Isolated on genuinely transparent alpha with no ground, backdrop, reflections or shadows outside aircraft. The silhouette will be animated along a departure line in a premium technical aviation infographic. No text, graphic symbols, or smoke.
+
+### Slide 18 · masar-sustainability-close.webp
+
+> Create a wide editorial aviation photograph of a distant commercial jet climbing over the Red Sea coast at dawn. Preserve the muted blue-gray sky, mountain silhouettes, pearl cloud layers and warm horizon from the source presentation. Place the aircraft at the right and leave clear dark sky on the left for the slide title and club logo. No words or branding in the photograph.

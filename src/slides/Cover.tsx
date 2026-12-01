@@ -1,11 +1,15 @@
 import { motion, useReducedMotion } from 'motion/react'
 import { Reveal, slideEase } from '../components/Slide'
+import { imagePath } from '../components/Brochure'
 
 export function Cover() {
   const reducedMotion = useReducedMotion()
 
   return (
     <div className="cover absolute inset-0 grid">
+      <Reveal className="cover-club" delay={0.08}>
+        <img className="club-logo" src={imagePath('ai-club-gradient')} alt="Artificial Intelligence Club" />
+      </Reveal>
       <div className="cover-copy">
         <Reveal>
           <h1 id="slide-title" className="cover-title">

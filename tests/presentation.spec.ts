@@ -16,7 +16,7 @@ const benchmarks = [
   [10, 'findings', 'What the calculator taught us'],
   [13, 'copilot', 'Masar Copilot'],
   [17, 'links', 'Explore the project'],
-  [18, 'commitment', 'SANS Commitment to Sustainability'],
+  [18, 'commitment', 'Thank you'],
 ] as const
 
 test.describe('1920 × 1080 presentation screenshots', () => {
@@ -46,6 +46,9 @@ test.describe('1920 × 1080 presentation screenshots', () => {
         }).map((element) => element.textContent)
       })
       expect(clippedBlocks).toEqual([])
+      if (number === 1) {
+        await expect(page.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveAttribute('src', /ai-club-gradient\.webp$/)
+      }
       if (number === 3) {
         const priorities = page.locator('.departure-priority')
         await expect(priorities.getByRole('heading', { level: 2 })).toHaveText([
@@ -99,6 +102,11 @@ test.describe('1920 × 1080 presentation screenshots', () => {
         ])
         await expect(page.locator('.copilot-evidence-media img')).toHaveAttribute('src', /copilot-browser-answer\.webp$/)
         await expect(page.getByRole('link', { name: 'Open the live Copilot' })).toHaveAttribute('href', /map2-copilot\/$/)
+      }
+      if (number === 18) {
+        await expect(page.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveAttribute('src', /ai-club-off-white\.webp$/)
+        await expect(page.locator('.commitment-photo')).toHaveAttribute('src', /masar-sustainability-close\.webp$/)
+        await expect(page.getByRole('link', { name: 'SANS Commitment to Sustainability' })).toHaveAttribute('href', /sans_esg_2025_en\.pdf$/)
       }
       await mkdir('screenshots', { recursive: true })
       await frame.screenshot({

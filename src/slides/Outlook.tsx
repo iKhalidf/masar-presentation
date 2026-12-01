@@ -34,13 +34,24 @@ export function Links() {
 
 export function Commitment() {
   return (
-    <div className="brochure split commitment-spread">
-      <div className="commitment-brand">
-        <h1 id="slide-title" className="sr-only">SANS Commitment to Sustainability</h1>
-        <Reveal><img src={imagePath('source-sans-commitment')} alt="SANS Commitment to Sustainability" /></Reveal>
-      </div>
-      <div className="commitment-visual">
-        <img src={imagePath('source-sustainability')} alt="A distant aircraft above a mountain range and clouds" />
+    <div className="brochure commitment-spread">
+      <img
+        className="commitment-photo"
+        src={imagePath('masar-sustainability-close')}
+        alt="Illustrative aerial view of a jet climbing above coastal mountains and the Red Sea at dawn"
+        width="1672"
+        height="941"
+      />
+      <Reveal className="commitment-club" delay={0.08}>
+        <img className="club-logo" src={imagePath('ai-club-off-white')} alt="Artificial Intelligence Club" />
+      </Reveal>
+      <div className="commitment-copy">
+        <SlideHeading>Thank you</SlideHeading>
+        <Reveal delay={0.16}>
+          <a className="source-link" href={references.sustainabilityReport} target="_blank" rel="noreferrer">
+            SANS Commitment to Sustainability <span aria-hidden="true">↗</span>
+          </a>
+        </Reveal>
       </div>
     </div>
   )
