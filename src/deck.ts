@@ -1,6 +1,7 @@
 import { CalculatorIdea, DepartureProblem, Glossary, IdeaChapter, ProblemChapter, BuiltChapter, SFACContext } from './slides/Context'
 import { Cover } from './slides/Cover'
 import { Copilot } from './slides/Copilot'
+import { Dashboard } from './slides/Dashboard'
 import { DataSources } from './slides/DataSources'
 import { Findings } from './slides/Findings'
 import { CalculatorCase } from './slides/CalculatorCase'
@@ -21,6 +22,7 @@ export const slides = [
   { name: 'The calculator today', Component: CalculatorCase },
   { name: 'What the calculator taught us', Component: Findings },
   { name: 'Masar Copilot', Component: Copilot },
+  { name: 'The departure dashboard', Component: Dashboard },
   { name: 'Explore the project', Component: Links, legacyHash: '#slide-17' },
   { name: 'Thank you', Component: Commitment, legacyHash: '#slide-18' },
 ]

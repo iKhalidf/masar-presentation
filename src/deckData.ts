@@ -1,6 +1,7 @@
 export const references = {
-  copilot: 'https://m40aha.github.io/oejn-noise-population/map2-copilot/',
-  demo: 'https://m-alghazali.github.io/Research-and-Innovation-department-SANS-project/map-2/',
+  masarApp: 'https://m40aha.github.io/oejn-noise-population/map2-copilot/',
+  noiseMap: 'https://m40aha.github.io/oejn-noise-population/map3d/',
+  projectRepository: 'https://github.com/M40aha/oejn-noise-population',
   repository: 'https://github.com/M-AlGhazali/Research-and-Innovation-department-SANS-project',
   airportTraffic: 'https://www.stats.gov.sa/en/w/news/191',
   sustainabilityReport: 'https://api.sans.com.sa/ccms/media/reports/esg/sans_esg_2025_en.pdf',

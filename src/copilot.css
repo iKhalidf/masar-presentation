@@ -71,3 +71,72 @@
 .copilot-evidence-media figcaption {
   margin-top: 15px;
 }
+
+.dashboard-spread {
+  background: linear-gradient(180deg, white 18%, #f0f8fb 68%, white 100%);
+}
+
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 393px;
+  align-items: start;
+  gap: 57px;
+  margin-top: 51px;
+}
+
+.dashboard-copy .body-copy {
+  font-size: 30px;
+  line-height: 1.27;
+  text-wrap: pretty;
+}
+
+.dashboard-copy .copilot-capabilities {
+  margin-top: 26px;
+}
+
+.dashboard-copy .copilot-capabilities section {
+  padding-block: 17px 18px;
+}
+
+.dashboard-copy .slide-link {
+  margin-top: 25px;
+}
+
+.dashboard-copy > .visual-caption {
+  margin-top: 9px;
+}
+
+.dashboard-basis {
+  font-size: 21px;
+  bottom: 79px;
+}
+
+.dashboard-result {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  margin-top: 25px;
+}
+
+.dashboard-result strong {
+  color: var(--color-teal);
+  font-size: 48px;
+  line-height: 1;
+  font-weight: 730;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard-result small {
+  font-size: 0.53em;
+  letter-spacing: -0.025em;
+}
+
+.dashboard-result span {
+  padding-left: 25px;
+  border-left: 1px solid var(--line);
+  color: var(--color-muted);
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+}

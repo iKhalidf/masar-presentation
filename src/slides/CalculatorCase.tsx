@@ -4,16 +4,16 @@ import type { Point } from '../components/Infographic'
 import { findings, formatNumber } from '../content'
 import { caseCount, departures, references, routeCount } from '../deckData'
 
-const mapFrame = { left: 407, top: 237, width: 1118, height: 1118 * 900 / 1600 }
+const mapFrame = { left: 407, top: 237, width: 1118, height: 1118 * 1080 / 1920 }
 const atMapPixel = (x: number, y: number): Point => [
-  mapFrame.left + x * mapFrame.width / 1600,
-  mapFrame.top + y * mapFrame.height / 900,
+  mapFrame.left + x * mapFrame.width / 1920,
+  mapFrame.top + y * mapFrame.height / 1080,
 ]
 const mapAnnotations = [
-  { name: 'route', from: 160, points: [atMapPixel(667, 219), [934, 316], [934, 216], [810, 216]] },
-  { name: 'climb-outputs', from: 600, points: [atMapPixel(183, 657), [453, 697], [410, 683], [367, 683]] },
-  { name: 'south-abhur', from: 1050, points: [atMapPixel(751, 509), [1054, 594], [1169, 517], [1560, 517]] },
-  { name: 'exposure', from: 1510, points: [atMapPixel(788, 572), [1051, 636], [1165, 600], [1525, 600], [1558, 633]] },
+  { name: 'route', from: 160, points: [atMapPixel(819, 146), [845, 282], [845, 217], [806, 217]] },
+  { name: 'climb-outputs', from: 600, points: [atMapPixel(1597, 219), [1272, 364], [1166, 449], [418, 449], [367, 552]] },
+  { name: 'south-abhur', from: 1050, points: [atMapPixel(1022, 600), [1084, 586], [1176, 517], [1560, 517]] },
+  { name: 'exposure', from: 1510, points: [atMapPixel(1035, 795), [1078, 700], [1177, 618], [1525, 618], [1558, 647]] },
 ] as const
 
 export function CalculatorCase() {
@@ -30,11 +30,11 @@ export function CalculatorCase() {
       <div className="case-exposure-field" aria-hidden="true" />
       <figure className="case-map-frame" style={mapFrame}>
         <img
-          src={imagePath('source-map-2')}
-          alt="Original Map 2 scenario screenshot showing the ISLAM 2W climb and its modelled noise footprint over northern Jeddah"
-          width="1600" height="900"
+          src={imagePath('masar-live-scenario')}
+          alt="Live Map 2 capture of the A320 departure on 34C ISLAM 2W, with its modelled noise footprint, fuel and CO₂ results"
+          width="1920" height="1080"
         />
-        <figcaption>Map 2 · Scenario (what-if)</figcaption>
+        <figcaption>Live capture · Map 2 Scenario (what-if)</figcaption>
       </figure>
 
       <svg className="diagram-overlay case-annotation-lines" viewBox="0 0 1920 1080" aria-hidden="true">
@@ -70,10 +70,10 @@ export function CalculatorCase() {
 
       <Cue time={time} from={1600} className="case-population-metric" name="exposure">
         <p className="case-ground-number">≈{formatNumber(a320.residents)}</p>
-        <p className="case-ground-label">Residents above {findings.noiseThresholdDb} dB per departure</p>
+        <p className="case-ground-label">Residents within the ≥{findings.noiseThresholdDb} dB contour per departure</p>
       </Cue>
 
-      <div className="case-demo-link"><SlideLink href={references.demo}>Open Map 2</SlideLink></div>
+      <div className="case-demo-link"><SlideLink href={references.masarApp}>Open Map 2</SlideLink></div>
 
       <footer className="infographic-footer case-evidence-footer">
         <p><strong>{example.departuresPerDay} departures a day</strong> · {example.fuelTonnesPerDay} t fuel and {example.co2TonnesPerDay} t CO₂ per day</p>

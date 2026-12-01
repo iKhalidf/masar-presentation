@@ -15,8 +15,9 @@ const benchmarks = [
   [11, 'case-study', 'The calculator today'],
   [12, 'findings', 'What the calculator taught us'],
   [13, 'copilot', 'Masar Copilot'],
-  [14, 'links', 'Explore the project'],
-  [15, 'commitment', 'Thank you'],
+  [14, 'dashboard', 'The departure dashboard'],
+  [15, 'links', 'Explore the project'],
+  [16, 'commitment', 'Thank you'],
 ] as const
 
 test.describe('1920 × 1080 presentation screenshots', () => {
@@ -87,7 +88,7 @@ test.describe('1920 × 1080 presentation screenshots', () => {
       if (number === 11) {
         await expect(page.locator('.case-inventory strong')).toHaveText('48')
         await expect(page.locator('.case-route-label')).toContainText('34C → ISLAM 2W · A320')
-        await expect(page.locator('.case-map-frame img')).toHaveAttribute('src', /source-map-2\.webp$/)
+        await expect(page.locator('.case-map-frame img')).toHaveAttribute('src', /masar-live-scenario\.webp$/)
         await expect(page.locator('.case-climb-metrics dd')).toHaveText(['643 kg', '2,033 kg'])
         await expect(page.locator('.case-ground-metric .case-ground-number')).toHaveText('70 dB')
         await expect(page.locator('.case-population-metric .case-ground-number')).toHaveText('≈39,000')
@@ -103,12 +104,17 @@ test.describe('1920 × 1080 presentation screenshots', () => {
       }
       if (number === 13) {
         await expect(page.getByRole('heading', { level: 2 })).toHaveText([
-          'Ask about a departure', 'Trace the figures', 'Compare on the Board',
+          'Ask about a departure', 'Trace the figures', 'Follow the route on the map',
         ])
-        await expect(page.locator('.copilot-evidence-media img')).toHaveAttribute('src', /copilot-browser-answer\.webp$/)
+        await expect(page.locator('.copilot-evidence-media img')).toHaveAttribute('src', /masar-live-copilot\.webp$/)
         await expect(page.getByRole('link', { name: 'Open the live Copilot' })).toHaveAttribute('href', /map2-copilot\/$/)
       }
-      if (number === 15) {
+      if (number === 14) {
+        await expect(page.getByRole('heading', { level: 2 })).toHaveText(['Fleet', 'Runway balance', 'Night shift'])
+        await expect(page.locator('.dashboard-layout img')).toHaveAttribute('src', /masar-live-dashboard\.webp$/)
+        await expect(page.locator('.dashboard-basis')).toContainText('Illustrative year')
+      }
+      if (number === 16) {
         await expect(page.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveAttribute('src', /ai-club-off-white\.webp$/)
         await expect(page.locator('.commitment-photo')).toHaveAttribute('src', /masar-sustainability-close\.webp$/)
         await expect(page.getByRole('link', { name: 'SANS Commitment to Sustainability' })).toHaveAttribute('href', /sans_esg_2025_en\.pdf$/)
@@ -155,14 +161,15 @@ test('keyboard, navigation buttons, browser history, fullscreen and viewport fit
   await expect(currentSlide(14)).toBeVisible()
   await expect(page).toHaveURL(/#slide-14$/)
   await page.keyboard.press('End')
-  await expect(currentSlide(15)).toBeVisible()
+  await expect(currentSlide(16)).toBeVisible()
   await expect(page.getByRole('button', { name: 'Next slide' })).toBeDisabled()
   await page.keyboard.press('ArrowRight')
-  await expect(currentSlide(15)).toBeVisible()
+  await expect(currentSlide(16)).toBeVisible()
   await page.keyboard.press('PageUp')
-  await expect(currentSlide(14)).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Open Masar Copilot' })).toHaveAttribute('href', /map2-copilot\/$/)
-  await expect(page.getByRole('link', { name: 'Open the Map 2 demo' })).toHaveAttribute('href', /map-2\/$/)
+  await expect(currentSlide(15)).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Open Map 2 + Copilot' })).toHaveAttribute('href', 'https://m40aha.github.io/oejn-noise-population/map2-copilot/')
+  await expect(page.getByRole('link', { name: 'Open the 3D noise map' })).toHaveAttribute('href', 'https://m40aha.github.io/oejn-noise-population/map3d/')
+  await expect(page.getByRole('link', { name: 'View the MASAR repository' })).toHaveAttribute('href', 'https://github.com/M40aha/oejn-noise-population')
 
   await page.keyboard.press('f')
   await expect(page.getByRole('button', { name: 'Exit fullscreen' })).toBeVisible()
@@ -176,7 +183,7 @@ test('keyboard, navigation buttons, browser history, fullscreen and viewport fit
 })
 
 test('unambiguous legacy slide links open the renumbered slides', async ({ page }) => {
-  for (const [legacyNumber, number] of [['3A', 4], ['4A', 6], ['17', 14], ['18', 15]] as const) {
+  for (const [legacyNumber, number] of [['3A', 4], ['4A', 6], ['17', 15], ['18', 16]] as const) {
     await page.goto('/#slide-' + legacyNumber)
     await expect(page).toHaveURL(new RegExp('#slide-' + number + '$'))
     await expect(page.locator('[data-slide="' + number + '"]')).toBeVisible()

@@ -9,16 +9,16 @@ export function Links() {
         <SlideHeading>Explore<br />the project</SlideHeading>
         <Reveal className="links-list" delay={0.16}>
           <section>
-            <SlideLink href={references.copilot}>Open Masar Copilot</SlideLink>
-            <p>Ask a question and compare results on the Board.</p>
+            <SlideLink href={references.masarApp}>Open Map 2 + Copilot</SlideLink>
+            <p>Run a scenario, ask Copilot or choose Dashboard in Flight mode.</p>
           </section>
           <section>
-            <SlideLink href={references.demo}>Open the Map 2 demo</SlideLink>
-            <p>Choose Flight mode → Scenario (what-if).</p>
+            <SlideLink href={references.noiseMap}>Open the 3D noise map</SlideLink>
+            <p>Explore modelled noise contours around Jeddah.</p>
           </section>
           <section>
-            <SlideLink href={references.repository}>View the project repository</SlideLink>
-            <p>MASAR source code and project materials.</p>
+            <SlideLink href={references.projectRepository}>View the MASAR repository</SlideLink>
+            <p>Browse the source code, datasets and methods.</p>
           </section>
         </Reveal>
         <p className="visual-caption links-photo-credit">
