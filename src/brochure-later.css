@@ -3,6 +3,7 @@
 }
 
 .links-copy {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -31,6 +32,18 @@
   color: var(--on-dark);
   font-size: 22px;
   margin-top: 8px;
+}
+
+.links-photo-credit {
+  position: absolute;
+  bottom: 65px;
+  left: var(--slide-inset);
+  color: var(--on-dark);
+}
+
+.links-photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .links-art .visual-caption {

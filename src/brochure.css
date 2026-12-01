@@ -258,19 +258,6 @@
   object-position: 80% center;
 }
 
-.chapter-credit {
-  position: absolute;
-  bottom: 65px;
-  left: var(--slide-inset);
-  color: var(--on-dark);
-  font-size: 17px;
-}
-
-.chapter-credit a {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-}
-
 .chapter--runway .chapter-copy {
   color: white;
   background: var(--color-navy);
