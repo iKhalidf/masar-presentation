@@ -8,7 +8,9 @@ export function ProblemChapter() {
   return (
     <Chapter
       title="The problem" description="A departure decision can change fuel burn, emissions and the noise communities experience."
-      image="departure-city" alt="Illustrative scene of an airliner climbing beside a Red Sea coastal city" theme="city"
+      image="air-traffic-controller"
+      alt="Illustrative scene of a Saudi air traffic controller working at a console at night"
+      theme="city"
     />
   )
 }
@@ -166,8 +168,8 @@ export function IdeaChapter() {
   return (
     <Chapter
       title="The idea" description="A what-if calculator for departure routes."
-      image="jeddah-airport-apron"
-      alt="A Saudia Boeing 777 being prepared for departure on the apron at King Abdulaziz International Airport, Jeddah"
+      image="control-tower-wireframe"
+      alt="Blue wireframe air traffic control tower surrounded by radar rings and two distant airliners"
       theme="runway"
     />
   )
