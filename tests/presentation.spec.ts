@@ -47,6 +47,8 @@ test.describe('1920 × 1080 presentation screenshots', () => {
       })
       expect(clippedBlocks).toEqual([])
       if (number === 1) {
+        await expect(page.locator('.cover')).not.toContainText(/\p{Script=Arabic}/u)
+        await expect(page.locator('.cover-footer')).toHaveText('committee of research and development')
         await expect(page.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveAttribute('src', /ai-club-gradient\.webp$/)
       }
       if (number === 3) {

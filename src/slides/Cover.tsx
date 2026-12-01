@@ -12,16 +12,10 @@ export function Cover() {
       </Reveal>
       <div className="cover-copy">
         <Reveal>
-          <h1 id="slide-title" className="cover-title">
-            <span className="cover-arabic arabic" lang="ar" dir="rtl">مَسار</span>
-            <span>MASAR</span>
-          </h1>
+          <h1 id="slide-title" className="cover-title">MASAR</h1>
         </Reveal>
         <Reveal delay={0.13}>
           <p className="cover-summary">Fuel, emissions and noise<br />from Jeddah departures</p>
-          <p className="cover-question arabic" lang="ar" dir="rtl">
-            كم يكلّف كل مسار إقلاع من جدة: وقود، وانبعاثات، وضجيج فوق الناس
-          </p>
         </Reveal>
       </div>
 
@@ -39,7 +33,7 @@ export function Cover() {
       </div>
 
       <footer className="cover-footer flex items-center">
-        <p className="arabic" lang="ar" dir="rtl">قسم البحث والابتكار · نادي الذكاء الاصطناعي</p>
+        <p>committee of research and development</p>
       </footer>
     </div>
   )
