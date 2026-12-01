@@ -8,6 +8,7 @@ import './styles.css'
 import './brochure.css'
 import './brochure-later.css'
 import './infographics.css'
+import './copilot.css'
 import { slides } from './deck'
 
 function slideFromUrl() {

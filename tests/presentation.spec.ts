@@ -5,6 +5,7 @@ const benchmarks = [
   [1, 'cover', 'MASAR'],
   [2, 'problem', 'The problem'],
   [3, 'departure-impact', 'Why departure routes matter'],
+  ['3A', 'sfac', 'MASAR and Saudi Future Airspace Concept'],
   [4, 'glossary', 'The terms we need'],
   ['4A', 'data-sources', 'The data behind MASAR'],
   [5, 'idea', 'The idea'],
@@ -13,6 +14,7 @@ const benchmarks = [
   [8, 'build', 'What we built'],
   [9, 'case-study', 'The calculator today'],
   [10, 'findings', 'What the calculator taught us'],
+  [13, 'copilot', 'Masar Copilot'],
   [17, 'links', 'Explore the project'],
   [18, 'commitment', 'SANS Commitment to Sustainability'],
 ] as const
@@ -91,6 +93,13 @@ test.describe('1920 × 1080 presentation screenshots', () => {
         await expect(page.locator('.aircraft-evidence')).toContainText('1 October 2026')
         await expect(page.locator('.findings-evidence-footer')).toContainText('80% of maximum aircraft mass, no wind')
       }
+      if (number === 13) {
+        await expect(page.getByRole('heading', { level: 2 })).toHaveText([
+          'Ask about a departure', 'Trace the figures', 'Compare on the Board',
+        ])
+        await expect(page.locator('.copilot-evidence-media img')).toHaveAttribute('src', /copilot-browser-answer\.webp$/)
+        await expect(page.getByRole('link', { name: 'Open the live Copilot' })).toHaveAttribute('href', /map2-copilot\/$/)
+      }
       await mkdir('screenshots', { recursive: true })
       await frame.screenshot({
         path: 'screenshots/slide-' + String(number).padStart(2, '0') + '-' + name + '.png',
@@ -126,6 +135,9 @@ test('keyboard, navigation buttons, browser history, fullscreen and viewport fit
   await expect(currentSlide(5)).toBeVisible()
   await page.goto('/#slide-10')
   await expect(currentSlide(10)).toBeVisible()
+  await page.keyboard.press('ArrowRight')
+  await expect(currentSlide(13)).toBeVisible()
+  await expect(page).toHaveURL(/#slide-13$/)
   await page.keyboard.press('ArrowRight')
   await expect(currentSlide(17)).toBeVisible()
   await expect(page).toHaveURL(/#slide-17$/)
