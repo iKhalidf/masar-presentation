@@ -349,7 +349,7 @@
 
 .priority-copy {
   display: grid;
-  grid-template-rows: auto minmax(80px, auto) minmax(116px, auto) auto;
+  grid-template-rows: auto minmax(108px, auto) auto;
   gap: 11px;
   padding: 0 25px 20px;
 }
@@ -363,11 +363,6 @@
   font-size: 27px;
   line-height: 1.34;
   letter-spacing: -0.024em;
-}
-
-.priority-copy strong {
-  color: var(--color-navy);
-  font-weight: 720;
 }
 
 .priority-copy .source-link {

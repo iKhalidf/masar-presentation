@@ -1,6 +1,6 @@
 import { AviationIcon, Chapter, RouteIllustration, imagePath } from '../components/Brochure'
 import { Reveal, SlideHeading } from '../components/Slide'
-import { caseCount, departures, references, routeCount } from '../deckData'
+import { departures, references, routeCount } from '../deckData'
 import { formatNumber } from '../content'
 
 export function ProblemChapter() {
@@ -19,7 +19,6 @@ const priorities = [
     reportPage: 83,
     pdfPage: 45,
     report: 'SANS promotes standard departure routes and continuous climbs to improve efficiency.',
-    masar: 'compares published routes and tests how climb restrictions affect fuel burn.',
   },
   {
     label: 'Lower flight emissions',
@@ -27,7 +26,6 @@ const priorities = [
     reportPage: 71,
     pdfPage: 39,
     report: 'SANS targets a 30% cut in flight emissions by 2032 through airspace optimisation.',
-    masar: 'models climb fuel and CO₂ across ' + caseCount + ' Jeddah departure scenarios.',
   },
   {
     label: 'Community noise exposure',
@@ -35,7 +33,6 @@ const priorities = [
     reportPage: 84,
     pdfPage: 45,
     report: 'SANS models noise to assess the effects of proposed airspace and procedure changes.',
-    masar: 'overlays population data on modelled noise contours to estimate how many residents fall within each one.',
   },
 ] as const
 
@@ -53,7 +50,7 @@ export function DepartureProblem() {
         </div>
       </Reveal>
       <div className="departure-priorities">
-        {priorities.map(({ label, image, reportPage, pdfPage, report, masar }, index) => (
+        {priorities.map(({ label, image, reportPage, pdfPage, report }, index) => (
           <Reveal className="departure-priority" delay={0.18 + index * 0.08} key={label}>
             <figure className="priority-excerpt" aria-hidden="true">
               <div className="priority-paper">
@@ -63,7 +60,6 @@ export function DepartureProblem() {
             <section className="priority-copy">
               <h2>{label}</h2>
               <p>{report}</p>
-              <p><strong>MASAR</strong> {masar}</p>
               <a
                 className="source-link"
                 href={references.sustainabilityReport + '#page=' + pdfPage}
