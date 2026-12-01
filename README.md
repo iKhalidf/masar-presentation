@@ -25,9 +25,13 @@ npm run review
 
 The review command captures the 15 active slides at 1920 × 1080 in [screenshots](screenshots/). It also checks content bounds, route schematics, selected scenario figures, navigation, fullscreen and viewport fit. It starts the local server if needed. The production build is written to `dist/`.
 
+### Present slide 9
+
+Click the slide, use the forward control, or press Right or Space to reveal one workflow step. After the fifth step, the forward control or a forward key opens slide 10.
+
 ### Inspect an animation frame
 
-Slides 9, 11 and 12 play their diagrams once on entry. Add an `at` query parameter in milliseconds to hold a frame, for example [slide 9 at 2,500 ms](http://127.0.0.1:4173/?at=2500#slide-9). The ordinary URLs play in real time and use the final frame when the system requests reduced motion.
+Slides 11 and 12 play their diagrams once on entry. Add an `at` query parameter in milliseconds to hold a frame, for example [slide 9 at 2,500 ms](http://127.0.0.1:4173/?at=2500#slide-9). With reduced motion, slide 9 reveals each step instantly and slides 11 and 12 show their final frames.
 
 ## Research sources
 

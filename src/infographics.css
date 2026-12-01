@@ -74,6 +74,15 @@
   background: linear-gradient(180deg, #fff 16%, #f4fafc 59%, #fff 91%);
 }
 
+.workflow-reveal-hint {
+  position: absolute;
+  top: 102px;
+  right: 96px;
+  color: var(--color-teal);
+  font-size: 21px;
+  font-weight: 620;
+}
+
 .workflow-contour {
   stroke: #0e8299;
   stroke-width: 1.85;

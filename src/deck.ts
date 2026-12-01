@@ -5,7 +5,7 @@ import { DataSources } from './slides/DataSources'
 import { Findings } from './slides/Findings'
 import { CalculatorCase } from './slides/CalculatorCase'
 import { Commitment, Links } from './slides/Outlook'
-import { Workflow } from './slides/Workflow'
+import { Workflow, workflowStepCount } from './slides/Workflow'
 
 export const slides = [
   { name: 'MASAR', Component: Cover },
@@ -16,7 +16,7 @@ export const slides = [
   { name: 'The data behind MASAR', Component: DataSources, legacyHash: '#slide-4A' },
   { name: 'The idea', Component: IdeaChapter },
   { name: 'A what-if calculator for departure routes', Component: CalculatorIdea },
-  { name: 'How the calculator works', Component: Workflow },
+  { name: 'How the calculator works', Component: Workflow, stepCount: workflowStepCount },
   { name: 'What we built', Component: BuiltChapter },
   { name: 'The calculator today', Component: CalculatorCase },
   { name: 'What the calculator taught us', Component: Findings },

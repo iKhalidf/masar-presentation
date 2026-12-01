@@ -9,6 +9,7 @@ import './brochure.css'
 import './brochure-later.css'
 import './infographics.css'
 import './copilot.css'
+import { getIllustrationSeek } from './components/Infographic'
 import { slides } from './deck'
 
 function slideHash(index: number) {
@@ -30,11 +31,13 @@ function fitSlide() {
 
 function Presentation() {
   const [index, setIndex] = useState(slideFromUrl)
+  const [step, setStep] = useState(0)
   const [scale, setScale] = useState(fitSlide)
   const [fullscreen, setFullscreen] = useState(Boolean(document.fullscreenElement))
   const [fullscreenError, setFullscreenError] = useState(false)
   const reducedMotion = useReducedMotion()
-  const { name, Component } = slides[index]
+  const { name, Component, stepCount = 0 } = slides[index]
+  const canRevealStep = step < stepCount && getIllustrationSeek() === undefined
   const number = index + 1
   const fullscreenAvailable = document.fullscreenEnabled
 
@@ -42,6 +45,16 @@ function Presentation() {
     if (!slides[nextIndex] || nextIndex === index) return
     window.history.pushState(null, '', slideHash(nextIndex))
     setIndex(nextIndex)
+    setStep(0)
+  }
+
+  function advance() {
+    if (canRevealStep) {
+      setStep((current) => Math.min(current + 1, stepCount))
+      return
+    }
+
+    navigate(index + 1)
   }
 
   async function toggleFullscreen() {
@@ -66,6 +79,7 @@ function Presentation() {
         window.history.replaceState(window.history.state, '', slideHash(nextIndex))
       }
       setIndex(nextIndex)
+      setStep(0)
     }
     const syncFullscreen = () => setFullscreen(Boolean(document.fullscreenElement))
     window.addEventListener('resize', resize)
@@ -94,7 +108,7 @@ function Presentation() {
         case 'ArrowDown':
         case 'PageDown':
         case ' ':
-          navigate(index + 1)
+          advance()
           break
         case 'ArrowLeft':
         case 'ArrowUp':
@@ -124,7 +138,11 @@ function Presentation() {
   return (
     <main className="presentation-shell fixed inset-0 isolate grid place-items-center overflow-hidden">
       <p className="sr-only" aria-live="polite">Slide {number} of {slides.length}. {name}.</p>
-      <div className="slide-frame" style={{ width: 1920 * scale, height: 1080 * scale }}>
+      <div
+        className="slide-frame"
+        style={{ width: 1920 * scale, height: 1080 * scale }}
+        onClick={canRevealStep ? advance : undefined}
+      >
         <div className="design-canvas" style={{ transform: `scale(${scale})` }}>
           <AnimatePresence mode="wait">
             <motion.section
@@ -137,7 +155,7 @@ function Presentation() {
               exit={{ opacity: 0 }}
               transition={{ duration: reducedMotion ? 0 : 0.19 }}
             >
-              <Component />
+              <Component step={step} />
             </motion.section>
           </AnimatePresence>
         </div>
@@ -148,7 +166,12 @@ function Presentation() {
           <ControlIcon name="previous" />
         </button>
         <span className="nav-count" aria-hidden="true">Slide {number}</span>
-        <button type="button" aria-label="Next slide" disabled={index === slides.length - 1} onClick={() => navigate(index + 1)}>
+        <button
+          type="button"
+          aria-label={canRevealStep ? 'Reveal next step' : 'Next slide'}
+          disabled={!canRevealStep && index === slides.length - 1}
+          onClick={advance}
+        >
           <ControlIcon name="next" />
         </button>
         {fullscreenAvailable && (

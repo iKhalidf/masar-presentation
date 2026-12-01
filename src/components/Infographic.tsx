@@ -6,23 +6,31 @@ import type { MotionValue } from 'motion/react'
 export type IllustrationTime = MotionValue<number>
 export type Point = readonly [number, number]
 
-export function useIllustrationTime(duration: number): IllustrationTime {
-  const reducedMotion = useReducedMotion()
+export function getIllustrationSeek() {
   const parameter = new URLSearchParams(window.location.search).get('at')
   const seek = parameter?.trim() ? Number(parameter) : Number.NaN
-  const heldTime = Number.isFinite(seek) ? Math.min(duration, Math.max(0, seek)) : undefined
-  const time = useMotionValue(heldTime ?? (reducedMotion ? duration : 0))
+  return Number.isFinite(seek) ? seek : undefined
+}
+
+export function useIllustrationTime(duration: number, stepTime?: number): IllustrationTime {
+  const reducedMotion = useReducedMotion()
+  const seek = getIllustrationSeek()
+  const heldTime = seek === undefined ? undefined : Math.min(duration, Math.max(0, seek))
+  const time = useMotionValue(heldTime ?? stepTime ?? (reducedMotion ? duration : 0))
 
   useEffect(() => {
+    const target = heldTime ?? stepTime ?? duration
     if (heldTime !== undefined || reducedMotion) {
-      time.set(heldTime ?? duration)
+      time.set(target)
       return
     }
 
-    time.set(0)
-    const playback = animate(time, duration, { duration: duration / 1000, ease: 'linear' })
+    if (stepTime === undefined) time.set(0)
+    const difference = Math.abs(target - time.get())
+    if (difference === 0) return
+    const playback = animate(time, target, { duration: difference / 1000, ease: 'linear' })
     return () => playback.stop()
-  }, [duration, heldTime, reducedMotion, time])
+  }, [duration, heldTime, reducedMotion, stepTime, time])
 
   return time
 }
@@ -61,7 +69,8 @@ export function DrawLine({
   name?: string
 }) {
   const pathLength = useCue(time, from, to)
-  return <motion.path d={d} className={className} style={{ pathLength }} data-line={name} initial={false} />
+  const opacity = useCue(time, from, from + 1)
+  return <motion.path d={d} className={className} style={{ pathLength, opacity }} data-line={name} initial={false} />
 }
 
 export function Leader({

@@ -29,7 +29,7 @@ test('workflow timeline moves the aircraft, then reveals fuel, contours and popu
   expect(await opacity(noise)).toBe(0)
   expect(await opacity(residents)).toBe(0)
 
-  await seek(page, 9, 2060)
+  await seek(page, 9, 2150)
   const aircraftAfterClimb = await aircraft.boundingBox()
   expect(aircraftAfterClimb!.x).toBeGreaterThan(earlyAircraft!.x + 400)
   expect(aircraftAfterClimb!.y).toBeLessThan(earlyAircraft!.y - 230)
@@ -105,10 +105,42 @@ test('comparison bars retain their numeric proportions and the common route draw
   expect(b77wExposure).toBe(1)
 })
 
-test('the live workflow plays once on entry and settles on the full diagram', async ({ page }) => {
+test('workflow reveals one step per click or forward key', async ({ page }) => {
   await page.goto('/#slide-9')
-  const residents = page.locator('[data-effect="residents"]')
-  await expect(residents).toHaveCSS('opacity', '0')
-  await expect(residents).toHaveCSS('opacity', '1', { timeout: 6000 })
-  expect(await drawnFraction(page.locator('[data-line="departure-climb"]'))).toBe(1)
+  const cue = (name: string) => page.locator('[data-cue="' + name + '"]')
+  const reveal = page.getByRole('button', { name: 'Reveal next step' })
+  const slide = page.locator('[data-slide="9"]')
+  await expect(reveal).toBeVisible()
+  await page.waitForTimeout(650)
+  await expect(cue('scenario')).toHaveCSS('opacity', '0')
+
+  await slide.click()
+  await expect(cue('scenario')).toHaveCSS('opacity', '1')
+  await page.waitForTimeout(650)
+  await expect(cue('trajectory')).toHaveCSS('opacity', '0')
+
+  await reveal.click()
+  await expect(cue('trajectory')).toHaveCSS('opacity', '1')
+  await expect.poll(() => drawnFraction(page.locator('[data-line="departure-climb"]'))).toBe(1)
+  await expect(cue('fuel')).toHaveCSS('opacity', '0')
+
+  await page.keyboard.press('Space')
+  await expect(cue('fuel')).toHaveCSS('opacity', '1')
+  await expect(page.locator('[data-effect="noise"]')).toHaveCSS('opacity', '0')
+
+  await slide.click()
+  await expect(cue('noise')).toHaveCSS('opacity', '1')
+  await expect(page.locator('[data-effect="noise"]')).toHaveCSS('opacity', '1')
+  await expect(cue('residents')).toHaveCSS('opacity', '0')
+
+  await page.keyboard.press('ArrowRight')
+  await expect(cue('residents')).toHaveCSS('opacity', '1')
+  await expect(page.locator('[data-effect="residents"]')).toHaveCSS('opacity', '1')
+  await expect(cue('scenario')).toHaveCSS('opacity', '1')
+  await expect(page).toHaveURL(/#slide-9$/)
+
+  await page.getByRole('button', { name: 'Next slide' }).click()
+  await expect(page.locator('[data-slide="10"]')).toBeVisible()
+  await page.keyboard.press('ArrowLeft')
+  await expect(cue('scenario')).toHaveCSS('opacity', '0')
 })

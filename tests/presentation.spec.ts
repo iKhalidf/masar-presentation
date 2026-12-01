@@ -24,7 +24,7 @@ test.describe('1920 × 1080 presentation screenshots', () => {
 
   for (const [number, name, heading] of benchmarks) {
     test('slide ' + number, async ({ page }) => {
-      await page.goto('/#slide-' + number)
+      await page.goto((number === 9 ? '/?at=3300' : '/') + '#slide-' + number)
       await expect(page.locator('.nav-count')).toHaveText('Slide ' + number)
       await expect(page.getByRole('heading', { name: new RegExp(heading), level: 1 })).toBeVisible()
       await page.evaluate(async () => {

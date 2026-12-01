@@ -1,9 +1,18 @@
 import { motion, useTransform } from 'motion/react'
 import { imagePath } from '../components/Brochure'
-import { Cue, DrawLine, Leader, useCue, useIllustrationTime } from '../components/Infographic'
+import { Cue, DrawLine, Leader, getIllustrationSeek, useCue, useIllustrationTime } from '../components/Infographic'
 import type { IllustrationTime, Point } from '../components/Infographic'
 import { stages } from '../content'
 import { departures } from '../deckData'
+
+const aircraftStart = 360
+const climbEnd = 1880
+const noiseStart = 2250
+const residentsStart = 2760
+const workflowDuration = 3300
+const stepTimes = [0, aircraftStart, climbEnd, noiseStart, residentsStart, workflowDuration] as const
+
+export const workflowStepCount = stepTimes.length - 1
 
 const groundTransform = 'matrix(1.04 -.105 .62 .52 418 574)'
 const project = (x: number, y: number, height = 0): Point => [418 + 1.04 * x + 0.62 * y, 574 - 0.105 * x + 0.52 * y - height]
@@ -67,14 +76,14 @@ const exposureCells = Array.from({ length: 14 * 8 }, (_, index) => {
 })
 
 function DepartureScene({ time }: { time: IllustrationTime }) {
-  const progress = useCue(time, 480, 1880)
+  const progress = useCue(time, 480, climbEnd)
   const position = useTransform(progress, sampleTrack)
   const x = useTransform(position, (point) => point[0])
   const y = useTransform(position, (point) => point[1])
-  const aircraftOpacity = useCue(time, 360, 550)
+  const aircraftOpacity = useCue(time, aircraftStart, 550)
   const aircraftSize = useTransform(progress, [0, 1], [0.57, 1])
   const waypointOpacity = useCue(time, 950, 1550)
-  const noiseOpacity = useCue(time, 2220, 2680)
+  const noiseOpacity = useCue(time, noiseStart, 2680)
   const residentsOpacity = useCue(time, 2790, 3170)
 
   return (
@@ -120,7 +129,7 @@ function DepartureScene({ time }: { time: IllustrationTime }) {
           return <path key={x} className="workflow-drop-line" d={'M' + x + ' ' + y + 'V' + base[1]} />
         })}
       </motion.g>
-      <DrawLine time={time} from={480} to={1880} d={flightPath} className="workflow-flight-line" name="departure-climb" />
+      <DrawLine time={time} from={480} to={climbEnd} d={flightPath} className="workflow-flight-line" name="departure-climb" />
       <motion.g style={{ opacity: waypointOpacity }} initial={false}>
         {climb.slice(1, -1).map(([x, y]) => <circle key={x} cx={x} cy={y} r="5" className="workflow-waypoint" />)}
       </motion.g>
@@ -136,13 +145,14 @@ function DepartureScene({ time }: { time: IllustrationTime }) {
 const stagePositions = [
   { stage: 'scenario', from: 0, style: { left: 96, top: 269, width: 320 }, points: [project(35, 155), [420, 639], [372, 591], [372, 425], [96, 425]] },
   { stage: 'trajectory', from: 510, style: { left: 485, top: 216, width: 400 }, points: [climb[2], [848, 423], [735, 384], [485, 384]] },
-  { stage: 'fuel', from: 1800, style: { left: 1500, top: 231, width: 320 }, points: [[1346, 290], [1436, 290], [1484, 268]] },
-  { stage: 'noise', from: 2190, style: { left: 753, top: 795, width: 500 }, points: [project(350, 195), [904, 723], [808, 767], [753, 767]] },
-  { stage: 'residents', from: 2760, style: { left: 1356, top: 763, width: 462 }, points: [project(623, 181), [1250, 719], [1356, 738], [1812, 738]] },
+  { stage: 'fuel', from: climbEnd, style: { left: 1500, top: 231, width: 320 }, points: [[1346, 290], [1436, 290], [1484, 268]] },
+  { stage: 'noise', from: noiseStart, style: { left: 753, top: 795, width: 500 }, points: [project(350, 195), [904, 723], [808, 767], [753, 767]] },
+  { stage: 'residents', from: residentsStart, style: { left: 1356, top: 763, width: 462 }, points: [project(623, 181), [1250, 719], [1356, 738], [1812, 738]] },
 ] as const
 
-export function Workflow() {
-  const time = useIllustrationTime(3300)
+export function Workflow({ step }: { step: number }) {
+  const time = useIllustrationTime(workflowDuration, stepTimes[step])
+  const inspectingFrame = getIllustrationSeek() !== undefined
 
   return (
     <div className="infographic workflow-redesign">
@@ -150,6 +160,10 @@ export function Workflow() {
         <h1 id="slide-title" className="slide-title">How the calculator works</h1>
         <p>From a published departure to modelled impacts</p>
       </header>
+
+      {!inspectingFrame && step < workflowStepCount && (
+        <p className="workflow-reveal-hint">Click to reveal the next step</p>
+      )}
 
       <DepartureScene time={time} />
       <svg className="diagram-overlay workflow-leaders" viewBox="0 0 1920 1080" aria-hidden="true">
@@ -160,7 +174,7 @@ export function Workflow() {
         {stages.map(({ id, title, source, description }, index) => {
           const { from, style } = stagePositions[index]
           return (
-            <li key={id} style={style} className={'workflow-callout workflow-callout--' + id}>
+            <li key={id} style={style} className={'workflow-callout workflow-callout--' + id} aria-hidden={!inspectingFrame && index >= step}>
               <Cue time={time} from={from} name={id}>
                 <div className="workflow-callout-heading"><span>{String(index + 1).padStart(2, '0')}</span><h2>{title}</h2></div>
                 {id === 'fuel' ? (
