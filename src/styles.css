@@ -139,12 +139,6 @@
   height: auto;
 }
 
-.cover-club {
-  position: absolute;
-  top: 92px;
-  left: 87px;
-}
-
 .cover-copy {
   align-self: center;
   padding: 0 32px 24px 87px;
@@ -183,12 +177,19 @@
 
 .cover-footer {
   grid-column: 1 / -1;
+  gap: 30px;
   padding: 0 87px;
   background: var(--color-navy);
   color: white;
 }
 
+.cover-footer .club-logo {
+  width: 250px;
+}
+
 .cover-footer p {
+  padding-left: 30px;
+  border-left: 1px solid #ffffff52;
   font-size: 24px;
   line-height: 1.6;
   font-weight: 500;

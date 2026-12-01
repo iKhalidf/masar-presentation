@@ -48,8 +48,10 @@ test.describe('1920 × 1080 presentation screenshots', () => {
       expect(clippedBlocks).toEqual([])
       if (number === 1) {
         await expect(page.locator('.cover')).not.toContainText(/\p{Script=Arabic}/u)
-        await expect(page.locator('.cover-footer')).toHaveText('committee of research and development')
-        await expect(page.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveAttribute('src', /ai-club-gradient\.webp$/)
+        const footer = page.locator('.cover-footer')
+        await expect(footer).toHaveText('committee of research and development')
+        await expect(page.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveCount(1)
+        await expect(footer.getByRole('img', { name: 'Artificial Intelligence Club' })).toHaveAttribute('src', /ai-club-off-white\.webp$/)
       }
       if (number === 3) {
         const priorities = page.locator('.departure-priority')

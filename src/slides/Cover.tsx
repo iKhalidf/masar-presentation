@@ -7,9 +7,6 @@ export function Cover() {
 
   return (
     <div className="cover absolute inset-0 grid">
-      <Reveal className="cover-club" delay={0.08}>
-        <img className="club-logo" src={imagePath('ai-club-gradient')} alt="Artificial Intelligence Club" />
-      </Reveal>
       <div className="cover-copy">
         <Reveal>
           <h1 id="slide-title" className="cover-title">MASAR</h1>
@@ -33,6 +30,7 @@ export function Cover() {
       </div>
 
       <footer className="cover-footer flex items-center">
+        <img className="club-logo" src={imagePath('ai-club-off-white')} alt="Artificial Intelligence Club" />
         <p>committee of research and development</p>
       </footer>
     </div>

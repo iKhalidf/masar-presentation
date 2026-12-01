@@ -45,7 +45,7 @@ Slides 7, 9 and 10 play their diagrams once on entry. Add an `at` query paramete
 
 ## ImageGen assets and prompts
 
-The built-in ImageGen tool produced the illustrations below. Project copies are in `public/images/`. The Artificial Intelligence Club logos on slides 1 and 18 use the supplied gradient and off-white artwork.
+The built-in ImageGen tool produced the illustrations below. Project copies are in `public/images/`. The Artificial Intelligence Club logos on slides 1 and 18 use the supplied off-white artwork.
 
 ### Cover · masar-aircraft.webp
 
