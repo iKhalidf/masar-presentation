@@ -43,17 +43,14 @@ export function DepartureProblem() {
   return (
     <div className="brochure spread">
       <SlideHeading>Why departure routes matter</SlideHeading>
-      <Reveal className="departure-context" delay={0.12}>
-        <div className="departure-volume">
-          <strong className="display-stat">{formatNumber(310_000)}+</strong>
-          <div>
-            <p>Flights arriving at and departing Jeddah in 2025</p>
-            <a className="source-link" href={references.airportTraffic} target="_blank" rel="noreferrer">
-              GASTAT · Air Transport Statistics 2025
-            </a>
-          </div>
+      <Reveal className="departure-volume" delay={0.12}>
+        <strong className="display-stat">{formatNumber(310_000)}+</strong>
+        <div>
+          <p>Flights arriving at and departing Jeddah in 2025</p>
+          <a className="source-link" href={references.airportTraffic} target="_blank" rel="noreferrer">
+            GASTAT · Air Transport Statistics 2025
+          </a>
         </div>
-        <p className="body-copy">The runway, route, aircraft and climb restrictions shape fuel burn, CO₂ and noise over the city.</p>
       </Reveal>
       <div className="departure-priorities">
         {priorities.map(({ label, image, reportPage, pdfPage, report, masar }, index) => (
