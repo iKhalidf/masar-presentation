@@ -3,6 +3,7 @@ export const references = {
   demo: 'https://m-alghazali.github.io/Research-and-Innovation-department-SANS-project/map-2/',
   repository: 'https://github.com/M-AlGhazali/Research-and-Innovation-department-SANS-project',
   airportTraffic: 'https://www.stats.gov.sa/en/w/news/191',
+  sustainabilityReport: 'https://api.sans.com.sa/ccms/media/reports/esg/sans_esg_2025_en.pdf',
 }
 
 export const departures = {

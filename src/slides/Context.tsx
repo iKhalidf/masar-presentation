@@ -1,6 +1,6 @@
 import { AviationIcon, Chapter, RouteIllustration, imagePath } from '../components/Brochure'
 import { Reveal, SlideHeading } from '../components/Slide'
-import { departures, references, routeCount } from '../deckData'
+import { caseCount, departures, references, routeCount } from '../deckData'
 import { formatNumber } from '../content'
 
 export function ProblemChapter() {
@@ -12,39 +12,73 @@ export function ProblemChapter() {
   )
 }
 
-const impacts = [
-  { icon: 'fuel', title: 'Fuel', copy: 'Fuel burned during the climb over the city.' },
-  { icon: 'carbon', title: 'CO₂', copy: 'Each kg of fuel produces ' + departures.co2PerKg + ' kg of CO₂.' },
-  { icon: 'noise', title: 'Noise', copy: 'How many residents hear the departure in northern Jeddah, and how loudly.' },
+const priorities = [
+  {
+    label: 'Efficient departures',
+    image: 'sans-report-efficiency',
+    reportPage: 83,
+    pdfPage: 45,
+    report: 'SANS promotes standard departure routes and continuous climbs to improve efficiency.',
+    masar: 'compares published routes and tests how climb restrictions affect fuel burn.',
+  },
+  {
+    label: 'Lower flight emissions',
+    image: 'sans-report-emissions',
+    reportPage: 71,
+    pdfPage: 39,
+    report: 'SANS targets a 30% cut in flight emissions by 2032 through airspace optimisation.',
+    masar: 'models climb fuel and CO₂ across ' + caseCount + ' Jeddah departure scenarios.',
+  },
+  {
+    label: 'Community noise exposure',
+    image: 'sans-report-noise',
+    reportPage: 84,
+    pdfPage: 45,
+    report: 'SANS models noise to assess the effects of proposed airspace and procedure changes.',
+    masar: 'overlays population data on modelled noise contours to estimate how many residents fall within each one.',
+  },
 ] as const
 
 export function DepartureProblem() {
   return (
-    <div className="brochure spread problem-spread">
+    <div className="brochure spread">
       <SlideHeading>Why departure routes matter</SlideHeading>
-      <div className="problem-content">
-        <Reveal className="problem-volume" delay={0.12}>
-          <strong className="display-stat">{formatNumber(310_000)}<span>+</span></strong>
-          <p className="stat-description">Flights arriving at and departing<br />Jeddah airport in 2025</p>
-          <p className="body-copy">Published routes set the path and altitude constraints. Runway, route, aircraft type and time of day can change the impact.</p>
-          <a className="source-link" href={references.airportTraffic} target="_blank" rel="noreferrer">GASTAT · Air Transport Statistics 2025</a>
-        </Reveal>
-        <Reveal className="problem-route" delay={0.23}>
-          <RouteIllustration variant="city" />
-          <p className="visual-caption">Departure schematic</p>
-        </Reveal>
-      </div>
-      <Reveal className="impact-strip" delay={0.33}>
-        {impacts.map((impact) => (
-          <div key={impact.icon}>
-            <AviationIcon name={impact.icon} />
-            <section><h2>{impact.title}</h2><p>{impact.copy}</p></section>
+      <Reveal className="departure-context" delay={0.12}>
+        <div className="departure-volume">
+          <strong className="display-stat">{formatNumber(310_000)}+</strong>
+          <div>
+            <p>Flights arriving at and departing Jeddah in 2025</p>
+            <a className="source-link" href={references.airportTraffic} target="_blank" rel="noreferrer">
+              GASTAT · Air Transport Statistics 2025
+            </a>
           </div>
+        </div>
+        <p className="body-copy">The runway, route, aircraft and climb restrictions shape fuel burn, CO₂ and noise over the city.</p>
+      </Reveal>
+      <div className="departure-priorities">
+        {priorities.map(({ label, image, reportPage, pdfPage, report, masar }, index) => (
+          <Reveal className="departure-priority" delay={0.18 + index * 0.08} key={label}>
+            <figure className="priority-excerpt" aria-hidden="true">
+              <div className="priority-paper">
+                <img src={imagePath(image)} alt="" />
+              </div>
+            </figure>
+            <section className="priority-copy">
+              <h2>{label}</h2>
+              <p>{report}</p>
+              <p><strong>MASAR</strong> {masar}</p>
+              <a
+                className="source-link"
+                href={references.sustainabilityReport + '#page=' + pdfPage}
+                target="_blank"
+                rel="noreferrer"
+              >
+                SANS Sustainability Report 2025 · p. {reportPage} <span aria-hidden="true">↗</span>
+              </a>
+            </section>
+          </Reveal>
         ))}
-      </Reveal>
-      <Reveal className="spread-note" delay={0.43}>
-        <strong>30% by 2032</strong> is the flight emissions target cited by SANS. MASAR links departure decisions to emissions and community noise goals.
-      </Reveal>
+      </div>
     </div>
   )
 }

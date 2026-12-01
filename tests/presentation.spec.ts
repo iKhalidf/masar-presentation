@@ -44,6 +44,19 @@ test.describe('1920 × 1080 presentation screenshots', () => {
         }).map((element) => element.textContent)
       })
       expect(clippedBlocks).toEqual([])
+      if (number === 3) {
+        const priorities = page.locator('.departure-priority')
+        await expect(priorities.getByRole('heading', { level: 2 })).toHaveText([
+          'Efficient departures', 'Lower flight emissions', 'Community noise exposure',
+        ])
+        await expect(priorities.locator('.priority-paper img')).toHaveCount(3)
+        await expect(priorities.getByRole('link')).toHaveText([
+          'SANS Sustainability Report 2025 · p. 83 ↗',
+          'SANS Sustainability Report 2025 · p. 71 ↗',
+          'SANS Sustainability Report 2025 · p. 84 ↗',
+        ])
+        await expect(priorities.nth(1)).toContainText('30% cut in flight emissions by 2032')
+      }
       if (number === '4A') {
         const sources = page.getByRole('list', { name: 'MASAR data layers A1 to A6' })
         await expect(sources.getByRole('listitem')).toHaveCount(6)

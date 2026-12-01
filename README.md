@@ -35,7 +35,7 @@ Slides 7, 9 and 10 play their diagrams once on entry. Add an `at` query paramete
 
 - The presentation follows `Masar-SANS-Project.pptx`, including the slide 9–10 speaker notes. The supplied Airbus reference guided the palette and layout.
 - Slide 3 preserves the source deck's 310,000+ description of total flights at Jeddah in 2025. GASTAT reported 314,400 arrivals and departures. [GASTAT Air Transport Statistics 2025](https://www.stats.gov.sa/en/w/news/191)
-- The 30% by 2032 target on slide 3 is from § 4.3 of the 2025 report. [SANS Sustainability Report 2025](https://api.sans.com.sa/ccms/media/reports/esg/sans_esg_2025_en.pdf)
+- Slide 3 shows report excerpts for airspace operational efficiency (p. 83), the flight emissions reduction target (p. 71), and noise impact assessment (p. 84). [SANS Sustainability Report 2025](https://api.sans.com.sa/ccms/media/reports/esg/sans_esg_2025_en.pdf)
 - The Map 2 screenshot on slide 9 and the illustrations on slides 8, 17, and 18 come from the source PPTX. The new vector illustrations depict schematic relationships. The aircraft images are illustrative.
 
 - The slide 10 SVG profiles are schematic. Their length markers and relative lengths follow the published dimensions. [Airbus A320ceo](https://www.aircraft.airbus.com/en/aircraft/a320-family/a320ceo) · [Boeing 777 specifications](https://www.boeing.com/commercial/777)
